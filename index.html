@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101426" />
+    <title>InfoQuiz Bachillerato</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="InfoQuiz, ir al inicio">
+        <span class="brand-mark">&lt;/&gt;</span><span>Info<span>Quiz</span></span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <button class="nav-link active" data-go="home">Inicio</button>
+        <button class="nav-link" data-go="stats">Estadísticas</button>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="sound-toggle" aria-label="Activar o desactivar sonidos" aria-pressed="true">♬</button>
+        <button class="icon-button" id="theme-toggle" aria-label="Cambiar a modo claro">☼</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="home-screen" class="screen active home-screen" aria-labelledby="home-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot"></span> Aprende. Practica. Supera tus límites.</p>
+          <h1 id="home-title">Domina la informática<br /><em>pregunta a pregunta.</em></h1>
+          <p class="hero-text">Prepárate para bachillerato con simulacros dinámicos de informática, retos por tema y estadísticas que te ayudan a avanzar.</p>
+          <div class="hero-actions">
+            <button class="button primary" data-go="setup">Comenzar a practicar <span>→</span></button>
+            <button class="button secondary" data-go="stats">Ver mi progreso</button>
+          </div>
+          <div class="hero-trust" aria-label="Características principales">
+            <span>✓ Preguntas aleatorias</span><span>✓ Progreso guardado</span><span>✓ 100% gratuito</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="floating-card card-top"><span>⚡</span><strong>Racha x5</strong></div>
+          <div class="quiz-preview">
+            <div class="preview-head"><span>SIMULACRO ACTIVO</span><i></i></div>
+            <div class="preview-progress"><span></span></div>
+            <p>¿Qué dispositivo conecta una red local con internet?</p>
+            <div class="preview-choice">A. Monitor</div>
+            <div class="preview-choice selected">B. Router <b>✓</b></div>
+            <div class="preview-choice">C. Teclado</div>
+            <footer><span>Pregunta 8 de 10</span><strong>80%</strong></footer>
+          </div>
+          <div class="floating-card card-bottom"><span>🏆</span><strong>+120 XP</strong></div>
+        </div>
+        <div class="topic-strip" aria-label="Temas disponibles">
+          <span>Hardware</span><span>Programación</span><span>Redes</span><span>Ciberseguridad</span><span>Ofimática</span><span>Bases de datos</span>
+        </div>
+      </section>
+
+      <section id="setup-screen" class="screen" aria-labelledby="setup-title">
+        <div class="section-heading">
+          <p class="eyebrow">CONFIGURA TU RETO</p>
+          <h2 id="setup-title">Tu próximo simulacro</h2>
+          <p>Elige el tema, el nivel y el ritmo que mejor se adapten a ti.</p>
+        </div>
+        <form id="setup-form" class="setup-grid">
+          <fieldset class="setup-card full-width">
+            <legend>1. ¿Qué quieres practicar?</legend>
+            <div class="topic-options" id="topic-options">
+              <label class="choice-card selected"><input type="radio" name="topic" value="Todas" checked /><span class="topic-icon">✦</span><span>Todas las áreas</span></label>
+              <label class="choice-card"><input type="radio" name="topic" value="Hardware" /><span class="topic-icon">▣</span><span>Hardware</span></label>
+              <label class="choice-card"><input type="radio" name="topic" value="Software" /><span class="topic-icon">◈</span><span>Software</span></label>
+              <label class="choice-card"><input type="radio" name="topic" value="Redes" /><span class="topic-icon">⌁</span><span>Redes</span></label>
+              <label class="choice-card"><input type="radio" name="topic" value="Seguridad" /><span class="topic-icon">⌾</span><span>Seguridad</span></label>
+              <label class="choice-card"><input type="radio" name="topic" value="Programación" /><span class="topic-icon">{ }</span><span>Programación</span></label>
+              <label class="choice-card"><input type="radio" name="topic" value="Ofimática" /><span class="topic-icon">▤</span><span>Ofimática</span></label>
+              <label class="choice-card"><input type="radio" name="topic" value="Bases de datos" /><span class="topic-icon">▤</span><span>Bases de datos</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="setup-card">
+            <legend>2. Nivel de dificultad</legend>
+            <div class="segmented" id="level-options">
+              <label class="selected"><input type="radio" name="level" value="Básico" checked />Básico</label>
+              <label><input type="radio" name="level" value="Intermedio" />Intermedio</label>
+              <label><input type="radio" name="level" value="Avanzado" />Avanzado</label>
+            </div>
+          </fieldset>
+          <fieldset class="setup-card">
+            <legend>3. Número de preguntas</legend>
+            <div class="segmented" id="amount-options">
+              <label><input type="radio" name="amount" value="5" />5</label>
+              <label class="selected"><input type="radio" name="amount" value="10" checked />10</label>
+              <label><input type="radio" name="amount" value="15" />15</label>
+              <label><input type="radio" name="amount" value="20" />20</label>
+            </div>
+          </fieldset>
+          <label class="timer-toggle setup-card">
+            <input type="checkbox" id="timer-input" checked />
+            <span class="switch"><span></span></span>
+            <span><strong>Modo contrarreloj</strong><small>45 segundos por pregunta</small></span>
+            <span class="timer-glyph">◷</span>
+          </label>
+          <div class="setup-action"><button type="submit" class="button primary large">Iniciar simulacro <span>→</span></button><p>El progreso se guarda automáticamente.</p></div>
+        </form>
+      </section>
+
+      <section id="quiz-screen" class="screen" aria-live="polite">
+        <div class="quiz-shell">
+          <div class="quiz-header">
+            <div><span class="quiz-label" id="quiz-topic">TODAS LAS ÁREAS</span><h2 id="question-counter">Pregunta 1 de 10</h2></div>
+            <div class="timer" id="timer-box" aria-label="Tiempo restante"><span>◷</span><strong id="timer-value">00:45</strong></div>
+          </div>
+          <div class="quiz-progress" aria-label="Progreso del cuestionario"><span id="quiz-progress-bar"></span></div>
+          <article class="question-card">
+            <span class="difficulty" id="question-level">BÁSICO</span>
+            <h3 id="question-text">Cargando pregunta...</h3>
+            <div id="answer-options" class="answers" role="radiogroup" aria-label="Opciones de respuesta"></div>
+            <div id="feedback" class="feedback hidden"></div>
+          </article>
+          <div class="quiz-controls">
+            <button class="text-button" id="skip-button">Omitir pregunta</button>
+            <button class="button primary" id="next-button" disabled>Comprobar respuesta <span>→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="results-screen" class="screen" aria-labelledby="results-title">
+        <div class="results-wrap">
+          <div class="results-summary">
+            <div id="result-badge" class="result-badge">✦</div>
+            <p class="eyebrow">SIMULACRO COMPLETADO</p>
+            <h2 id="results-title">¡Buen trabajo!</h2>
+            <p id="result-message">Cada respuesta es un paso más hacia tu meta.</p>
+            <div class="score-ring"><span id="result-score">0</span><small>%</small></div>
+            <p class="score-caption">Puntuación final</p>
+          </div>
+          <div class="result-details">
+            <div class="metric-grid">
+              <div class="metric"><span class="metric-icon green">✓</span><div><strong id="correct-count">0</strong><small>Correctas</small></div></div>
+              <div class="metric"><span class="metric-icon red">×</span><div><strong id="wrong-count">0</strong><small>Incorrectas</small></div></div>
+              <div class="metric"><span class="metric-icon yellow">–</span><div><strong id="skip-count">0</strong><small>Omitidas</small></div></div>
+              <div class="metric"><span class="metric-icon blue">◷</span><div><strong id="time-count">00:00</strong><small>Tiempo</small></div></div>
+            </div>
+            <div id="achievement-box" class="achievement-box hidden"></div>
+            <div class="result-actions"><button class="button primary" id="retry-button">Reintentar <span>↻</span></button><button class="button secondary" data-go="setup">Nuevo simulacro</button></div>
+          </div>
+        </div>
+        <div class="review-section"><div class="review-heading"><div><h3>Revisa tus respuestas</h3><p>Aprender de cada intento te hace avanzar.</p></div><button class="text-button" id="review-toggle" aria-expanded="false">Mostrar revisión ↓</button></div><div id="review-list" class="review-list hidden"></div></div>
+      </section>
+
+      <section id="stats-screen" class="screen" aria-labelledby="stats-title">
+        <div class="section-heading compact"><p class="eyebrow">TU PANEL PERSONAL</p><h2 id="stats-title">Estadísticas de aprendizaje</h2><p id="stats-subtitle">Completa tu primer simulacro para descubrir tu progreso.</p></div>
+        <div class="stat-cards">
+          <div class="stat-card"><span>⌁</span><small>Simulacros</small><strong id="total-quizzes">0</strong></div>
+          <div class="stat-card"><span>◉</span><small>Promedio</small><strong id="average-score">0%</strong></div>
+          <div class="stat-card"><span>★</span><small>Mejor resultado</small><strong id="best-score">0%</strong></div>
+          <div class="stat-card"><span>⚡</span><small>Mejor racha</small><strong id="best-streak">0</strong></div>
+        </div>
+        <div class="analytics-grid">
+          <article class="analytics-card"><div class="card-title"><div><h3>Rendimiento por tema</h3><p>Porcentaje de respuestas correctas</p></div></div><div id="topic-chart" class="topic-chart"></div></article>
+          <article class="analytics-card"><div class="card-title"><div><h3>Últimos intentos</h3><p>Tu evolución reciente</p></div></div><div id="history-list" class="history-list"></div></article>
+        </div>
+        <div class="data-actions"><button class="text-button danger" id="reset-data">Restablecer mis datos</button></div>
+      </section>
+    </main>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="confetti" aria-hidden="true"></div>
+    <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-content"><span class="modal-icon">!</span><h2 id="modal-title">¿Restablecer datos?</h2><p>Se eliminarán tus resultados, récords y logros guardados en este navegador.</p><div><button class="button secondary" id="cancel-reset">Cancelar</button><button class="button danger-button" id="confirm-reset">Sí, restablecer</button></div></div></div>
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
